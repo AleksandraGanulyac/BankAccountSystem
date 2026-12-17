@@ -1,2 +1,49 @@
+import java.util.Scanner;
+
 public class Main {
+    public static void main(String[] args){
+        Scanner scanner = new Scanner(System.in);
+        int choice;
+        RegistryAccount registryAccount = new RegistryAccount();
+
+        System.out.println("========== BANK SYSTEM ==========");
+        System.out.println();
+        System.out.println("1. Создать банковский счёт");
+        System.out.println("2. Пополнить счёт");
+        System.out.println("3. Снять деньги");
+        System.out.println("4. Перевести деньги");
+        System.out.println("5. Посмотреть баланс");
+        System.out.println("6. Посмотреть информацию о счёте");
+        System.out.println("7. Посмотреть историю операций");
+        System.out.println("8. Посмотреть все счета");
+        System.out.println("0. Выход");
+        System.out.println();
+        System.out.println("Выберите действие: ");
+
+        choice = scanner.nextInt();
+        scanner.nextLine();
+        switch (choice){
+            case 1:
+                System.out.println("Введите имя: ");
+                String name = scanner.nextLine();
+                registryAccount.createBankAccounts(name);
+                System.out.println();
+            case 2:
+                break;
+            case 3:
+                break;
+            case 4:
+                break;
+            case 5:
+                break;
+            case 6:
+                break;
+            case 7:
+                break;
+            case 8:
+                break;
+            case 0:
+                break;
+        }
+    }
 }
