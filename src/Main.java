@@ -43,6 +43,7 @@ public class Main {
                 case 7:
                     break;
                 case 8:
+                    registryAccount.getBankAccounts();
                     break;
                 case 0:
                     work = false;
