@@ -20,7 +20,7 @@ public class BankAccount {
             System.out.println("Указанное число должно быть больше 0");
             return;
         }
-        this.balance = balance;
+        this.balance += balance;
     }
 
     //Снять деньги
@@ -43,8 +43,12 @@ public class BankAccount {
     }
 
     //информация о счете
-    public String getAccount(){
+    public String getAccountWrite(){
         return ID + " " + name + " " + balance;
+    }
+
+    public int getID() {
+        return ID;
     }
 }
 

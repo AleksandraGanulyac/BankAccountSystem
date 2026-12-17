@@ -5,6 +5,7 @@ public class Main {
         Scanner scanner = new Scanner(System.in);
         int choice;
         RegistryAccount registryAccount = new RegistryAccount();
+        Transaction transaction = new Transaction(registryAccount);
         boolean work = true;
         while(work){
             System.out.println("========== BANK SYSTEM ==========");
@@ -31,6 +32,15 @@ public class Main {
                     System.out.println();
                     break;
                 case 2:
+                    System.out.println("Введите ID аккаунта: ");
+                    int ID = scanner.nextInt();
+                    scanner.nextLine();
+
+                    System.out.println("Введите сумму пополнения: ");
+                    double money = scanner.nextDouble();
+                    scanner.nextLine();
+
+                    transaction.replenishment(ID, money);
                     break;
                 case 3:
                     break;
@@ -50,6 +60,6 @@ public class Main {
                     break;
             }
         }
-
+        scanner.close();
     }
 }
