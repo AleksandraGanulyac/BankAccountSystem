@@ -15,12 +15,13 @@ public class BankAccount {
     }
 
     //Устанавливаем баланс / пополнить счет
-    public void setBalance(double balance) {
+    public boolean setBalance(double balance) {
         if(balance < 0){
             System.out.println("Указанное число должно быть больше 0");
-            return;
+            return false;
         }
         this.balance += balance;
+        return true;
     }
 
     //Снять деньги
@@ -50,6 +51,10 @@ public class BankAccount {
 
     public int getID() {
         return ID;
+    }
+
+    public String getName() {
+        return name;
     }
 }
 

@@ -54,6 +54,19 @@ public class Main {
                     transaction.withdraw(ID, money);
                     break;
                 case 4:
+                    System.out.println("Введите ID отправителя: ");
+                    ID = scanner.nextInt();
+                    scanner.nextLine();
+
+                    System.out.println("Введите ID получателя: ");
+                    int recipientID = scanner.nextInt();
+                    scanner.nextLine();
+
+                    System.out.println("Введите сумму снятия: ");
+                    money = scanner.nextDouble();
+                    scanner.nextLine();
+
+                    transaction.remittance(ID, recipientID, money);
                     break;
                 case 5:
                     break;

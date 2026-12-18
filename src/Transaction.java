@@ -23,4 +23,17 @@ public class Transaction {
         }
 
     }
+
+    //Перевод
+    public void remittance(int senderID, int recipientID, double sum){
+        BankAccount senderAccount = registryAccount.getNescessaryAccount(senderID);
+        BankAccount recipientAccount = registryAccount.getNescessaryAccount(recipientID);
+
+        if(senderAccount.withdrawMoney(sum) && recipientAccount.setBalance(sum)){
+            System.out.println("Аккаунт " + senderAccount.getID() + " " + senderAccount.getName() +
+                    " отправил(а) " + sum + " пользователю " + recipientAccount.getID() + " " + recipientAccount.getName());
+            return;
+        }
+        System.out.println("Перевод не удался");
+    }
 }
