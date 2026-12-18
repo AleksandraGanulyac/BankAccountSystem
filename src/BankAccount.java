@@ -1,8 +1,20 @@
+import java.util.ArrayList;
+
 public class BankAccount {
 
     private int ID;
     private String name;
     private double balance;
+
+    private ArrayList<Transaction> hystory = new ArrayList<>(); // Иcтория операций по аккаунту
+
+    public void addTransaction(int ID, String type, double sum, double balance, String description){
+        hystory.add(new Transaction(ID, type, sum, balance, description));
+    }
+    /*type - перевод, снятие, пополнение
+    sum
+    balance - итоговый
+    description - кому*/
 
     BankAccount(String name){
         this.name = name;
@@ -14,13 +26,13 @@ public class BankAccount {
         this.ID = ID;
     }
 
-    //Устанавливаем баланс / пополнить счет
-    public boolean deposit(double balance) {
-        if(balance <= 0){
+    //пополнить счет
+    public boolean deposit(double sum) {
+        if(sum <= 0){
             System.out.println("Указанное число должно быть больше 0");
             return false;
         }
-        this.balance += balance;
+        balance += sum;
         return true;
     }
 

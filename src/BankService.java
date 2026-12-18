@@ -1,5 +1,6 @@
 public class BankService {
     private RegistryAccount registryAccount;
+    private int nextTransactionID = 1;
 
     public BankService(RegistryAccount registryAccount) {
         this.registryAccount = registryAccount;
@@ -15,6 +16,8 @@ public class BankService {
         if(account.deposit(money)){
             System.out.println("Вы пополнили счет: +" + money);
             System.out.println("Ваш баланс составляет: " + account.getBalance());
+            account.addTransaction(nextTransactionID,"Пополнение", money, account.getBalance(), "Успешно");
+            nextTransactionID++;
             return;
         }
         System.out.println("Ошибка пополнения");
@@ -30,6 +33,8 @@ public class BankService {
         if(account.withdrawMoney(money)){
             System.out.println("Вы сняли деньги: -" + money);
             System.out.println("Ваш баланс составляет: " + account.getBalance());
+            account.addTransaction(nextTransactionID, "Снятие", money, account.getBalance(), "Успешно");
+            nextTransactionID++;
         }
 
     }
@@ -56,6 +61,9 @@ public class BankService {
             recipientAccount.deposit(sum);
             System.out.println("Аккаунт " + senderAccount.getID() + " " + senderAccount.getName() +
                     " отправил(а) " + sum + " пользователю " + recipientAccount.getID() + " " + recipientAccount.getName());
+            senderAccount.addTransaction(nextTransactionID, "Перевод", sum, senderAccount.getBalance(), "Перевод пользователю " + recipientAccount.getID() + " " + recipientAccount.getName());
+            recipientAccount.addTransaction(nextTransactionID,"Перевод", sum, recipientAccount.getBalance(), "Перевод от пользователя "+ senderAccount.getID() + " " + recipientAccount.getName());
+            nextTransactionID++;
             return;
         }
         System.out.println("Перевод не удался");
