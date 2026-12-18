@@ -2,7 +2,7 @@ import java.util.ArrayList;
 
 public class RegistryAccount {
     ArrayList<BankAccount> bankAccounts = new ArrayList<>();
-    int nextID = 0;
+    int nextID = 1;
 
     public void createBankAccounts(String name){
         BankAccount account = new BankAccount(name);

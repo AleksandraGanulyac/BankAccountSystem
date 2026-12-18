@@ -24,17 +24,18 @@ public class BankAccount {
     }
 
     //Снять деньги
-    public void withdrawMoney(double withdraw){
+    public boolean withdrawMoney(double withdraw){
         if(withdraw < 0){
             System.out.println("Число должно быть больше нуля");
-            return;
+            return false;
         }
         if(withdraw > balance){
             System.out.println("Недостаточно средств");
-            return;
+            return false;
         }
 
         balance -= withdraw;
+        return true;
     }
 
     //посмотреть баланс

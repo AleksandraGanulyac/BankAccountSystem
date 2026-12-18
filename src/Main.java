@@ -43,6 +43,15 @@ public class Main {
                     transaction.replenishment(ID, money);
                     break;
                 case 3:
+                    System.out.println("Введите ID аккаунта: ");
+                    ID = scanner.nextInt();
+                    scanner.nextLine();
+
+                    System.out.println("Введите сумму снятия: ");
+                    money = scanner.nextDouble();
+                    scanner.nextLine();
+
+                    transaction.withdraw(ID, money);
                     break;
                 case 4:
                     break;
