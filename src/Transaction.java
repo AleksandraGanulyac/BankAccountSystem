@@ -36,4 +36,20 @@ public class Transaction {
         }
         System.out.println("Перевод не удался");
     }
+
+    //Информация об аккаунте
+    public void getInformation(int ID){
+        BankAccount account = registryAccount.getNescessaryAccount(ID);
+
+        System.out.println("========== BANK ACCOUNT ==========");
+        System.out.println();
+        System.out.println("Номер счета: " + account.getID());
+        System.out.println("Владелец: " + account.getName());
+        System.out.println("Баланс: " + account.getBalance());
+        System.out.println();
+        System.out.println("Количество операций: ");//Дописать
+        System.out.println("Последняя операция: ");//Дописать
+        System.out.println();
+        System.out.println("==================================");
+    }
 }
