@@ -1,8 +1,8 @@
 import java.util.ArrayList;
 
 public class RegistryAccount {
-    ArrayList<BankAccount> bankAccounts = new ArrayList<>();
-    int nextID = 1;
+    private ArrayList<BankAccount> bankAccounts = new ArrayList<>();
+    private int nextID = 1;
 
     public void createBankAccounts(String name){
         BankAccount account = new BankAccount(name);
@@ -27,7 +27,7 @@ public class RegistryAccount {
     public BankAccount getNescessaryAccount(int ID){
         if(ID > 0){
             for(BankAccount account:bankAccounts){
-                if(account.getID() == ID){
+                if(account.getID() == ID) {
                     return account;
                 }
             }

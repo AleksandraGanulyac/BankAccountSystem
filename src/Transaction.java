@@ -9,14 +9,25 @@ public class Transaction {
     //Пополнение
     public void replenishment(int ID, double money){
         BankAccount account = registryAccount.getNescessaryAccount(ID);
-        account.setBalance(money);
-        System.out.println("Вы пополнили счет: +" + money);
-        System.out.println("Ваш баланс составляет: " + account.getBalance());
+        if(account == null){
+            System.out.println("Счета не существует");
+            return;
+        }
+        if(account.deposit(money)){
+            System.out.println("Вы пополнили счет: +" + money);
+            System.out.println("Ваш баланс составляет: " + account.getBalance());
+            return;
+        }
+        System.out.println("Ошибка пополнения");
     }
 
     //Снятие
     public void withdraw(int ID, double money){
         BankAccount account = registryAccount.getNescessaryAccount(ID);
+        if(account == null){
+            System.out.println("Счета не существует");
+            return;
+        }
         if(account.withdrawMoney(money)){
             System.out.println("Вы сняли деньги: -" + money);
             System.out.println("Ваш баланс составляет: " + account.getBalance());
@@ -28,8 +39,22 @@ public class Transaction {
     public void remittance(int senderID, int recipientID, double sum){
         BankAccount senderAccount = registryAccount.getNescessaryAccount(senderID);
         BankAccount recipientAccount = registryAccount.getNescessaryAccount(recipientID);
+        if(senderAccount == null){
+            System.out.println("Счета отправителя не существует");
+            return;
+        }
+        if(recipientAccount == null){
+            System.out.println("Счета получателя не существует");
+            return;
+        }
 
-        if(senderAccount.withdrawMoney(sum) && recipientAccount.setBalance(sum)){
+        if(senderAccount == recipientAccount){
+            System.out.println("Перевод самому себе невозможен");
+            return;
+        }
+        if(senderAccount.getBalance() >= sum && sum != 0){
+            senderAccount.withdrawMoney(sum);
+            recipientAccount.deposit(sum);
             System.out.println("Аккаунт " + senderAccount.getID() + " " + senderAccount.getName() +
                     " отправил(а) " + sum + " пользователю " + recipientAccount.getID() + " " + recipientAccount.getName());
             return;
@@ -40,6 +65,10 @@ public class Transaction {
     //Информация об аккаунте
     public void getInformation(int ID){
         BankAccount account = registryAccount.getNescessaryAccount(ID);
+        if(account == null){
+            System.out.println("Счета не существует");
+            return;
+        }
 
         System.out.println("========== BANK ACCOUNT ==========");
         System.out.println();

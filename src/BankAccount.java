@@ -15,8 +15,8 @@ public class BankAccount {
     }
 
     //Устанавливаем баланс / пополнить счет
-    public boolean setBalance(double balance) {
-        if(balance < 0){
+    public boolean deposit(double balance) {
+        if(balance <= 0){
             System.out.println("Указанное число должно быть больше 0");
             return false;
         }
@@ -26,7 +26,7 @@ public class BankAccount {
 
     //Снять деньги
     public boolean withdrawMoney(double withdraw){
-        if(withdraw < 0){
+        if(withdraw <= 0){
             System.out.println("Число должно быть больше нуля");
             return false;
         }

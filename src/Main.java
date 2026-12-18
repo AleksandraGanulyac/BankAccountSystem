@@ -73,9 +73,17 @@ public class Main {
                     ID = scanner.nextInt();
                     scanner.nextLine();
 
+                    if(registryAccount.getNescessaryAccount(ID) == null){
+                        return;
+                    }
                     System.out.println("Ваш баланс: " + registryAccount.getNescessaryAccount(ID).getBalance());
                     break;
                 case 6:
+                    System.out.println("Введите ID пользователя: ");
+                    ID = scanner.nextInt();
+                    scanner.nextLine();
+
+                    transaction.getInformation(ID);
                     break;
                 case 7:
                     break;
