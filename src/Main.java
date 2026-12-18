@@ -69,6 +69,11 @@ public class Main {
                     transaction.remittance(ID, recipientID, money);
                     break;
                 case 5:
+                    System.out.println("Введите ID пользователя: ");
+                    ID = scanner.nextInt();
+                    scanner.nextLine();
+
+                    System.out.println("Ваш баланс: " + registryAccount.getNescessaryAccount(ID).getBalance());
                     break;
                 case 6:
                     break;
