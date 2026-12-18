@@ -16,6 +16,23 @@ public class Transaction {
         this.description = description;
     }
 
+    public int getID() {
+        return ID;
+    }
 
+    public String getType() {
+        return type;
+    }
 
+    public double getSum() {
+        return sum;
+    }
+
+    public double getBalance() {
+        return balance;
+    }
+
+    public String getDescription() {
+        return description;
+    }
 }

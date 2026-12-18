@@ -83,8 +83,9 @@ public class BankService {
         System.out.println("Владелец: " + account.getName());
         System.out.println("Баланс: " + account.getBalance());
         System.out.println();
-        System.out.println("Количество операций: ");//Дописать
-        System.out.println("Последняя операция: ");//Дописать
+        System.out.println("Количество операций: " + account.getHystory().size());
+        account.allTransaction();
+        System.out.println("Последняя операция: " + account.getHystory().getLast().getType());//Дописать
         System.out.println();
         System.out.println("==================================");
     }

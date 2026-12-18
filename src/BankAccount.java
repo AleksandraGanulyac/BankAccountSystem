@@ -11,10 +11,25 @@ public class BankAccount {
     public void addTransaction(int ID, String type, double sum, double balance, String description){
         hystory.add(new Transaction(ID, type, sum, balance, description));
     }
-    /*type - перевод, снятие, пополнение
-    sum
-    balance - итоговый
-    description - кому*/
+
+    public ArrayList<Transaction> getHystory() {
+        return hystory;
+    }
+
+    public void allTransaction(){
+        System.out.println("История счета " + ID + ":");
+        System.out.println();
+        if(hystory.isEmpty()){
+            System.out.println("Операций еще не было");
+             return;
+        }
+        for(Transaction transaction : hystory){
+            System.out.println("ID: " + transaction.getID() + " " + transaction.getType() + ": " + transaction.getSum());
+            System.out.println(transaction.getDescription());
+            System.out.println("Баланс после операции: " + transaction.getBalance());
+            System.out.println();
+        }
+    }
 
     BankAccount(String name){
         this.name = name;
