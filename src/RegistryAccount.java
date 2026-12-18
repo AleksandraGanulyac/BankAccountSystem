@@ -4,6 +4,9 @@ public class RegistryAccount {
     private ArrayList<BankAccount> bankAccounts = new ArrayList<>();
     private int nextID = 1;
 
+    public ArrayList<BankAccount> getAccounts(){
+        return bankAccounts;
+    }
     public void createBankAccounts(String name){
         BankAccount account = new BankAccount(name);
         account.setID(nextID);

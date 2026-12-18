@@ -86,6 +86,7 @@ public class Main {
                     bankService.getInformation(ID);
                     break;
                 case 7:
+                    bankService.allOperations();
                     break;
                 case 8:
                     registryAccount.getBankAccounts();

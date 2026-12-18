@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 public class BankService {
     private RegistryAccount registryAccount;
     private int nextTransactionID = 1;
@@ -56,7 +58,7 @@ public class BankService {
             System.out.println("Перевод самому себе невозможен");
             return;
         }
-        if(senderAccount.getBalance() >= sum && sum != 0){
+        if(senderAccount.getBalance() >= sum && sum != 0 && sum > 0){
             senderAccount.withdrawMoney(sum);
             recipientAccount.deposit(sum);
             System.out.println("Аккаунт " + senderAccount.getID() + " " + senderAccount.getName() +
@@ -83,10 +85,25 @@ public class BankService {
         System.out.println("Владелец: " + account.getName());
         System.out.println("Баланс: " + account.getBalance());
         System.out.println();
-        System.out.println("Количество операций: " + account.getHystory().size());
+        System.out.println("Количество операций: " + account.getHistory().size());
         account.allTransaction();
-        System.out.println("Последняя операция: " + account.getHystory().getLast().getType());//Дописать
+        if(account.getHistory() == null){
+            System.out.println("Операций не было");
+            return;
+        }
+        System.out.println("Последняя операция: " + account.getHistory().getLast().getType());//Дописать
         System.out.println();
         System.out.println("==================================");
+    }
+
+    public void allOperations(){
+        ArrayList<BankAccount> accounts = registryAccount.getAccounts();
+
+        for(BankAccount account : accounts){
+            if(account.getHistory().isEmpty()){
+                continue;
+            }
+            account.allTransaction();
+        }
     }
 }

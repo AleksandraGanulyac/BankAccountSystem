@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.List;
 
 public class BankAccount {
 
@@ -6,24 +7,24 @@ public class BankAccount {
     private String name;
     private double balance;
 
-    private ArrayList<Transaction> hystory = new ArrayList<>(); // Иcтория операций по аккаунту
+    private ArrayList<Transaction> history = new ArrayList<>(); // Иcтория операций по аккаунту
 
     public void addTransaction(int ID, String type, double sum, double balance, String description){
-        hystory.add(new Transaction(ID, type, sum, balance, description));
+        history.add(new Transaction(ID, type, sum, balance, description));
     }
 
-    public ArrayList<Transaction> getHystory() {
-        return hystory;
+    public List<Transaction> getHistory() {
+        return List.copyOf(history);
     }
 
     public void allTransaction(){
         System.out.println("История счета " + ID + ":");
         System.out.println();
-        if(hystory.isEmpty()){
+        if(history.isEmpty()){
             System.out.println("Операций еще не было");
              return;
         }
-        for(Transaction transaction : hystory){
+        for(Transaction transaction : history){
             System.out.println("ID: " + transaction.getID() + " " + transaction.getType() + ": " + transaction.getSum());
             System.out.println(transaction.getDescription());
             System.out.println("Баланс после операции: " + transaction.getBalance());
